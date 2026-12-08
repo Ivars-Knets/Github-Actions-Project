@@ -9,7 +9,7 @@ Event - Workflow Run - Work - Cleanup - Exit
         Webhooks - response to GitHub events, queuing up specific actions to be performed automatically after a specific event occurs; sends back metadata about the event;
 
     Workflow - configurable process that will run 1+ jobs;
-        Workflow Filters - dictating exactly when a workflow should be executed, based on specific criteria like branches or paths; types: branch, tag, path - "include" and "exclude" variants of each;
+        Workflow Filters - dictating exactly when a workflow should be executed, based on specific criteria like branches or paths; types: "branches", "tags", "paths" and a "*-ignore" variant for each;
 
     Job - workflow steps executed on the same runner;
 
