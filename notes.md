@@ -10,6 +10,7 @@ Event - Workflow Run - Work - Cleanup - Exit
 
     Workflow - configurable process that will run 1+ jobs;
         Workflow Filters - dictating exactly when a workflow should be executed, based on specific criteria like branches or paths; types: "branches", "tags", "paths" and a "*-ignore" variant for each;
+        can have expressions ( written in ${{  }} ), js functions, and if conditions to workflow steps and fields;
 
     Job - workflow steps executed on the same runner;
 
