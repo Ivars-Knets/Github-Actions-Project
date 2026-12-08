@@ -30,7 +30,13 @@ Event - Workflow Run - Work - Cleanup - Exit
 
 
 
-
+Congruency Groups - 
+    Terms: 
+        Concurrency - involves managing multiple tasks at once, with tasks overlapping in time but not necessarily running simultaneously.
+        Parallelism - refers to the simultaneous execution of multiple tasks, making it a special case of concurrency.
+    Keep in mind:
+        To prevent chaotic deployments, concurrency controls ensure only one deployment process occurs at a time to a specific target.
+        For cost-effective resource use in continuous integration (CI) workflows, concurrency helps avoid unnecessary parallel runs when the underlying code or conditions haven't changed, saving time and resources without compromising on testing outcomes.
 
 
 
