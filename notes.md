@@ -4,18 +4,28 @@ GitHub actions - CI/CD (Continuous Integration/Continuous Deployment) tool.
 Event - Workflow Run - Work - Cleanup - Exit
     Event - activity that triggers a workflow;
         (eg - PR, Pull, ...)
+
     Workflow - configurable process that will run 1+ jobs;
+
     Job - workflow steps executed on the same runner;
+
     Actions - GitHub Actions app that does something;
+        types:
+            - JavaScript - runs in Node.js environment;
+            - Docker - runs in a container;
+            - Composite - runs multiple actions in a single action;
+        can be found at https://github.com/marketplace?type=actions
+
     Runner - a server that runs a single workflow when triggered;
+        Runner creates a VM connection that can run different OSs - Linux, Windows macOS with M1 support;
+        Runner software can be found at actions/runner-images; written in C#;
+        Runner servers are limited for free version, and have payed versions.
 
 YAML - serialization language;
 
 event "branches" filter - add a "branches: []" to filter on what branches the event will trigger;
 
-Runner creates a VM connection that can run different OSs - Linux, Windows macOS with M1 support;
-Runner software can be found at actions/runner-images; written in C#;
-Runner servers are limited for free version, and have payed versions.
+
 
 
 
