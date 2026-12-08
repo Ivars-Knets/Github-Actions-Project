@@ -40,5 +40,4 @@ jobs:
           node-version: '18.x'
 
       - name: Run Node.js command
-        run: |
-          node -e "console.log('running from node!')"
+        run: node -e "console.log('running from node!')"

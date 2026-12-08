@@ -1,11 +1,15 @@
 
 GitHub actions - CI/CD (Continuous Integration/Continuous Deployment) tool.
+YAML - serialization language;
 
 Event - Workflow Run - Work - Cleanup - Exit
+
     Event - activity that triggers a workflow;
-        (eg - PR, Pull, ...)
+        can have multiple activity types; more @ (https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows)
+        Webhooks - response to GitHub events, queuing up specific actions to be performed automatically after a specific event occurs; sends back metadata about the event;
 
     Workflow - configurable process that will run 1+ jobs;
+        Workflow Filters - dictating exactly when a workflow should be executed, based on specific criteria like branches or paths; types: branch, tag, path - "include" and "exclude" variants of each;
 
     Job - workflow steps executed on the same runner;
 
@@ -21,15 +25,17 @@ Event - Workflow Run - Work - Cleanup - Exit
         Runner software can be found at actions/runner-images; written in C#;
         Runner servers are limited for free version, and have payed versions.
 
-YAML - serialization language;
-
-event "branches" filter - add a "branches: []" to filter on what branches the event will trigger;
 
 
 
 
 
-FInal Project:
+
+
+
+
+
+Final Project:
     Create a new GitHub Actions workflow called deploy.yaml. This workflow should at least:
 
         1. Trigger a workflow run when changes are pushed to the main branch and only the main branch. All pushes to other branches should be ignored
