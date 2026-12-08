@@ -1,0 +1,74 @@
+
+GitHub actions - CI/CD (Continuous Integration/Continuous Deployment) tool.
+
+Event - Workflow Run - Work - Cleanup - Exit
+    Event - activity that triggers a workflow;
+        (eg - PR, Pull, ...)
+    Workflow - configurable process that will run 1+ jobs;
+    Job - workflow steps executed on the same runner;
+    Actions - GitHub Actions app that does something;
+    Runner - a server that runs a single workflow when triggered;
+
+YAML - serialization language;
+
+event "branches" filter - add a "branches: []" to filter on what branches the event will trigger;
+
+Runner creates a VM connection that can run different OSs - Linux, Windows macOS with M1 support;
+Runner software can be found at actions/runner-images; written in C#;
+Runner servers are limited for free version, and have payed versions.
+
+
+
+FInal Project:
+    Create a new GitHub Actions workflow called deploy.yaml. This workflow should at least:
+
+        1. Trigger a workflow run when changes are pushed to the main branch and only the main branch. All pushes to other branches should be ignored
+            a. Do no trigger a run when any of these files have been changed:
+                - .gitignore
+                - README.md
+                - CONTRIBUTING.md
+                - LICENSE
+
+        2. Trigger a workflow run when for every pull_request created again the main branch only. All pull requests created against other branches should be ignored
+
+        3. In case of an emergency, you'll want the option to trigger a force deployment. Your workflow should include that option
+
+        4. Your workflow should have a maximum of 1 run at all times. If other runs are queued, the older runs should be canceled
+
+        5. Your workflow should have at least 3 jobs:
+            test:
+                1. Checkout the repository
+                2. Setup Node (version 18+)
+                3. Install all the dependencies needed. Use the cache to speed up the process
+                4. Run all the linters
+                5. Run all the scripts in the folder script/**
+                6. You should define and use a repository variable named URL_CHECKER_TIMEOUT to configure the timeout value for the script/url-checker.js script
+                7. Use any reasonable value (in seconds)
+                8. The job should fail if any of its steps fail.
+            build:
+                1. Make sure that the test job ran and succeeded
+                2. Checkout the repository
+                3. Setup pages using actions/configure-pages@v4
+                4. Setup Node (version 18+)
+                5. Install all the dependencies needed. Use the cache to speed up the process
+                6. Build the static pages
+                    a. In order for 11ty to build your site successfully, it requires an environment variable PATH_PREFIX to be set and to have the value of the name of your repository
+                    b. The PATH_PREFIX should be of the following format: /repository name/. Make sure that the repository name does not include the repository owner! Do not forget the / at the start and end
+                    c. Run eleventy:prod to build the production build.
+                7. Upload all the content of the built _site as an artifact
+                8. The job should fail if any of its steps fail.
+            deploy:
+                1. Never deploy changes if any of the previous jobs (test, build) fail
+                2. The deploy job must have a download built site step before the deployment step.
+                3. Deploy your site to GitHub pages
+                4. Using the GitHub CLI, authenticate to GitHub with GITHUB_TOKEN and create an issue that reports the status of the deployment. The issue should have:
+                    a. Title: <date> - Deployment: <status>
+                        Make sure to replace <date> with today's date
+                        Make sure to replace <status> with the outcome of the deployment (succeeded or failed)
+                    b. Body: URL: <url>
+                        Make sure to replace <url> with the link to the knowledge base
+                5. The job should fail if any of its steps fail.
+
+        6. Your workflow should run fast, it should not take more than 2 minutes (120 seconds) (on average) to run all the jobs
+
+        7. You must adopt the security best practices discussed in the course and outlined in the documentation(https://docs.github.com/en/actions/security-guides/security-hardening-for-github-actions).

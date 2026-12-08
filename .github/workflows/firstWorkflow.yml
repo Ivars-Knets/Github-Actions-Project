@@ -1,0 +1,22 @@
+---
+
+name: sample
+
+
+
+
+jobs:
+  # FIrst jon
+  build:  
+    # ...
+    runs_on: ubuntu-latest #what type and version of server does the job run on;
+    steps:
+      - uses: actions/checkout@v4 #
+
+      - name: Single line script
+        run: echo Hello World!!
+
+      - name: Multi-line script
+        run: |
+          echo Hello line 1,
+          echo hello line 2
