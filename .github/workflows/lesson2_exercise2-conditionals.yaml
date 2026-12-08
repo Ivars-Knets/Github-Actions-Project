@@ -29,7 +29,7 @@ jobs:
   test:
     # Hint: read more about jobs outputs and needs context here: https://docs.github.com/en/actions/learn-github-actions/contexts#needs-context
     # Add your solution below this line
-    if: ${{ needs.sync.output.state == 'run' }}
+    if: ${{ needs.sync.outputs.state == 'run' }}
     needs: sync
     runs-on: ubuntu-latest
     steps:
