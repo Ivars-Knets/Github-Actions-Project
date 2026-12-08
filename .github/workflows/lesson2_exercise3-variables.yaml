@@ -1,8 +1,6 @@
 name: Lesson 2 - Exercise 3
 # Task is - Define a repository variable MAXIMUM_ATTEMPTS with a value of 2 and use it to prevent the test job from running more than 2 times. Use the github context to get the number of run attempts, and use environment variables to pass these values to the job and the shell script that is doing the check.
 
-If everything is set up correctly, you should be able to rerun the workflow up to 2 times, but not more than that.
-
 on: 
   workflow_dispatch:
 
