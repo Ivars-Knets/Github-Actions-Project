@@ -1,0 +1,65 @@
+
+name: Deploy
+
+description: 
+
+on:
+    push:
+        branches: ["main"]
+        paths-ignore: 
+            - .gitignore
+            - README.md
+            - CONTRIBUTING.md
+            - LICENSE
+    pull_request:
+        types: [ "opened" ]
+        branches: [ "main" ]
+    workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+
+jobs:
+    setup-repository:
+        permissions:
+            contents: read
+        uses: Ivars-Knets/gha-reusable-workflows/.github/workflows/repo-prep.yaml@main
+        with:
+            passed-node-version: 18
+        secrets:
+            token: ${{ secrets.GITHUB_TOKEN }}
+
+    test:
+        needs: setup-repository
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+        steps:
+            -   name: Run linters
+                run: npm run lint:all
+
+            -   name: Run script - url-checker
+                run: node ./script/url-checker.js -t URL_CHECKER_TIMEOUT
+                env:
+                    URL_CHECKER_TIMEOUT: ${{ vars.URL_CHECKER_TIMEOUT }}
+
+    build:
+        needs: test
+        runs-on: ubuntu-latest
+        steps:
+            -   name: Setup pages
+                uses: actions/configure-pages@v4
+
+            -   name: Build static pages
+                run: npm run eleventy:prod
+                env:
+                    PATH_PREFIX: /Github-Actions-Project/
+
+    deploy:
+        needs: build
+        runs-on: ubuntu-latest
+        steps:
+            -   name: Deploying
+                run: echo 'We deploying now.'
