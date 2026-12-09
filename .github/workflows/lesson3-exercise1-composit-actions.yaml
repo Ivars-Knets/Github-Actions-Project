@@ -1,4 +1,3 @@
----
 # Lesson 3 - Exercise 1
 # Task - Modify this workflow so that it becomes a reusable workflow. Then create a new repository and use this workflow in that repository.
 name: Lesson 3 - Composite Action
