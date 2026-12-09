@@ -12,6 +12,12 @@ Event - Workflow Run - Work - Cleanup - Exit
         Workflow Filters - dictating exactly when a workflow should be executed, based on specific criteria like branches or paths; types: "branches", "tags", "paths" and a "*-ignore" variant for each;
         can have expressions ( written in ${{  }} ), js functions, and if conditions to workflow steps and fields;
         Contexts - provide crucial runtime information about workflow runs, variables, runner environments, jobs, and steps.
+        Reusables - a workflow that can be called by another workflow;
+            called WF - defined with "workflow_call" under "on" field;
+            caller WF - calls the called WF with "uses" field under "jobs" field;
+            composite actions - sharing a custom made action; 
+                defined in a separate file / repository;
+                imported into a workflow with "uses" field under "steps" field;
 
     Job - workflow steps executed on the same runner;
 

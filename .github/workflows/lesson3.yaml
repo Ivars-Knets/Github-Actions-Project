@@ -1,0 +1,24 @@
+---
+# Lesson 3 - Exercise 1
+# Task - Modify this workflow so that it becomes a reusable workflow. Then create a new repository and use this workflow in that repository.
+name: Lesson 3 - Composite Action
+
+description: "A composite action that returns a greeting to the provided actor."
+
+on:
+  workflow_call:
+    inputs:
+        actor:
+            description: "The person who will receive the greeting"
+            required: true
+            type: string
+
+jobs:
+  greeting:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Greetings message
+        run: |
+          echo "Well done: $ACTOR you've implemented reusable workflows successfully!"
+        env:
+          ACTOR: ${{ inputs.actor }}
