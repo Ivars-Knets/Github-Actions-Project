@@ -20,6 +20,10 @@ Event - Workflow Run - Work - Cleanup - Exit
             composite actions - sharing a custom made action; 
                 defined in a separate file / repository;
                 imported into a workflow with "uses" field under "steps" field;
+        Caching - you can store some data between runs, like dependencies that need to be installed every time; "actions/cache"; 
+            define under a steps "with" field with a "path" and a "key" fields;
+        Artifacts - you can store some data between jobs, like build results; "actions/upload-artifact" and "actions/download-artifact";
+            define under a steps "with" field with a "name" and a "path" fields;
 
     Job - workflow steps executed on the same runner;
 

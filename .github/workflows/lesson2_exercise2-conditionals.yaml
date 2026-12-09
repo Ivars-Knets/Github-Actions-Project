@@ -1,4 +1,4 @@
-name: Lesson 2 - Exercise 2
+name: Lesson 2 - Conditionals (E2)
 # Task is to use the output from the sync job and run test only if the output is run. If the output is halt, the test job should be skipped.
 
 on: 

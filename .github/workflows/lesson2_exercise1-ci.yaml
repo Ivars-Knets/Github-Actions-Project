@@ -1,4 +1,4 @@
-name: Continuous Integration
+name: Lesson 2 - Continuous Integration (E1)
 
 # Task is to use the paths and branches filters to optimize the workflow so that the full test suite only runs when changes are pushed to the main branch. It should ignore all other branches. The workflow should also ignore all changes to .md files.
 

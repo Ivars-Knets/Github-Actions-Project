@@ -1,4 +1,4 @@
-name: "Lesson 2 - Exercise 4"
+name: "Lesson 2 - concurrency Group (E4)"
 
 # Task is - add a concurrency group at the workflow level, to that existing workflow runs for the releases/* branches are canceled if a new run is triggered while a previous run is still in progress.
 
