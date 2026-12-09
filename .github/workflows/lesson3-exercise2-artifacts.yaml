@@ -54,7 +54,7 @@ jobs:
       # Add your solution below this line
       # ----------------------------------
       - name: Store generated prime numbers
-        uses: actions/uplaod-artifact@v4
+        uses: actions/upload-artifact@v4
         with:
           name: prime-output
           path: prime-output.txt
