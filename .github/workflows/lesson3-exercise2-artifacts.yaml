@@ -56,8 +56,8 @@ jobs:
       - name: Store generated prime numbers
         uses: actions/upload-artifact@v4
         with:
-          name: prime-output
-          path: prime-output.txt
+          name: primes
+          path: primes.txt
 
 
   verify-primes:
@@ -69,7 +69,7 @@ jobs:
       - name: Download generated prime numbers
         uses: actions/download-artifact@v4
         with:
-          name: prime-output
+          name: primes
 
       # ----------------------------------
       # Do not modify the code in the following step
