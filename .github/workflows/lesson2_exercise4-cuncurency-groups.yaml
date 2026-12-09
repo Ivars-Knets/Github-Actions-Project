@@ -3,11 +3,12 @@ name: "Lesson 2 - concurrency Group (E4)"
 # Task is - add a concurrency group at the workflow level, to that existing workflow runs for the releases/* branches are canceled if a new run is triggered while a previous run is still in progress.
 
 on:
-  push:
-    branches:
-      - main
-      # Match the release branches of the format: releases/1, releases/2, etc.
-      - "releases/[0-9]"
+  workflow_dispatch:
+  # push:
+  #   branches:
+  #     - main
+  #     # Match the release branches of the format: releases/1, releases/2, etc.
+  #     - "releases/[0-9]"
 
 # Add your solution below this line
 concurrency:
