@@ -1,0 +1,31 @@
+# Lesson 4 - Exercise 3
+# Task - create a GitHub Actions workflow that uses the GitHub CLI to add a comment on new issues that do not follow the guidelines.
+
+name: "Lesson 4 - GitHub CLI and APIs (E3)"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  add-guidelines:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Add guidelines
+        run: |
+          gh auth login --with-token <<<"${{ secrets.GITHUB_TOKEN }}"
+
+          gh issue \
+            comment ${{ github.event.issue.number }} \
+            --body-file ./exercises/l4e3-guidelines.md
