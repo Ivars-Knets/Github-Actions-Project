@@ -1,8 +1,8 @@
-
+# GitHub Actions
 GitHub actions - CI/CD (Continuous Integration/Continuous Deployment) tool.
 YAML - serialization language;
 
-Event - Workflow Run - Work - Cleanup - Exit
+## Event - Workflow Run - Work - Cleanup - Exit
 
     Event - activity that triggers a workflow;
         can have multiple activity types; more @ (https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows)
@@ -42,20 +42,20 @@ Event - Workflow Run - Work - Cleanup - Exit
 
 
 
-Congruency Groups - 
-    Terms: 
-        Concurrency - involves managing multiple tasks at once, with tasks overlapping in time but not necessarily running simultaneously.
-        Parallelism - refers to the simultaneous execution of multiple tasks, making it a special case of concurrency.
-    Keep in mind:
-        To prevent chaotic deployments, concurrency controls ensure only one deployment process occurs at a time to a specific target.
-        For cost-effective resource use in continuous integration (CI) workflows, concurrency helps avoid unnecessary parallel runs when the underlying code or conditions haven't changed, saving time and resources without compromising on testing outcomes.
+    Congruency Groups - 
+        Terms: 
+            Concurrency - involves managing multiple tasks at once, with tasks overlapping in time but not necessarily running simultaneously.
+            Parallelism - refers to the simultaneous execution of multiple tasks, making it a special case of concurrency.
+        Keep in mind:
+            To prevent chaotic deployments, concurrency controls ensure only one deployment process occurs at a time to a specific target.
+            For cost-effective resource use in continuous integration (CI) workflows, concurrency helps avoid unnecessary parallel runs when the underlying code or conditions haven't changed, saving time and resources without compromising on testing outcomes.
 
 
 
 
 
 
-Final Project:
+# Final Project:
     Create a new GitHub Actions workflow called deploy.yaml. This workflow should at least:
 
         1. Trigger a workflow run when changes are pushed to the main branch and only the main branch. All pushes to other branches should be ignored
