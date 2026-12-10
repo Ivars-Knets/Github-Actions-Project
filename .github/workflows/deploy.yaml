@@ -54,16 +54,27 @@ jobs:
                 with:
                     passed_node_version: 20
 
-            -   name: Setup pages
+            -   name: Configure GitHub Pages
+                id: page-config-step
                 uses: actions/configure-pages@v4
 
-            -   name: Build static pages
+            -   name: Build the project
+                id: build-step
                 run: |
-                    PATH_PREFIX: /Github-Actions-Project/
+                    set PATH_PREFIX='/Github-Actions-Project/'
                     npm run prod
+                shell: bash
 
-            -   name: Download Build
-                run: echo 'We downloading now.'
+            -   name: Dump GitHub Actions context
+                run: |
+                    echo "Dumping context for debugging"
+                    env
+
+            # -   name: Upload Build
+            #     id: download-step
+            #     uses: actions/upload-pages-artifact@v4
+            #     with:
+            #         path: ${{ steps.build-step.outputs.page_url }}
 
     deploy:
         needs: build
