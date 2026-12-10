@@ -4,51 +4,47 @@ YAML - serialization language;
 
 ## Event - Workflow Run - Work - Cleanup - Exit
 
-    Event - activity that triggers a workflow;
-        can have multiple activity types; more @ (https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows)
-        Webhooks - response to GitHub events, queuing up specific actions to be performed automatically after a specific event occurs; sends back metadata about the event;
+Event - activity that triggers a workflow;
+- can have multiple activity types; more @ (https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows)
+- Webhooks - response to GitHub events, queuing up specific actions to be performed automatically after a specific event occurs; sends back metadata about the event;
 
-    Workflow - configurable process that will run 1+ jobs;
-        the ".github/workflows" folder can not contain subdirectories;
-        a workflow file should contain only one workflow definition;
-        Workflow Filters - dictating exactly when a workflow should be executed, based on specific criteria like branches or paths; types: "branches", "tags", "paths" and a "*-ignore" variant for each;
-        can have expressions ( written in ${{  }} ), js functions, and if conditions to workflow steps and fields;
-        Contexts - provide crucial runtime information about workflow runs, variables, runner environments, jobs, and steps.
-        Reusables - a workflow that can be called by another workflow;
-            called WF - defined with "workflow_call" under "on" field;
-            caller WF - calls the called WF with "uses" field under "jobs" field;
-            composite actions - sharing a custom made action; 
-                defined in a separate file / repository;
-                imported into a workflow with "uses" field under "steps" field;
-        Caching - you can store some data between runs, like dependencies that need to be installed every time; "actions/cache"; 
-            define under a steps "with" field with a "path" and a "key" fields;
-        Artifacts - you can store some data between jobs, like build results; "actions/upload-artifact" and "actions/download-artifact";
-            define under a steps "with" field with a "name" and a "path" fields;
+Workflow - configurable process that will run 1+ jobs;
+- the ".github/workflows" folder can not contain subdirectories;
+- a workflow file should contain only one workflow definition;
+- Workflow Filters - dictating exactly when a workflow should be executed, based on specific criteria like branches or paths; types: "branches", "tags", "paths" and a "*-ignore" variant for each;
+- can have expressions ( written in ${{  }} ), js functions, and if conditions to workflow steps and fields;
+- Contexts - provide crucial runtime information about workflow runs, variables, runner environments, jobs, and steps.
+- Reusables - a workflow that can be called by another workflow;
+    - called WF - defined with "workflow_call" under "on" field;
+    - caller WF - calls the called WF with "uses" field under "jobs" field;
+    - composite actions - sharing a custom made action; defined in a separate file / repository; imported into a workflow with "uses" field under "steps" field;
+- Caching - you can store some data between runs, like dependencies that need to be installed every time; "actions/cache";  define under a steps "with" field with a "path" and a "key" fields;
+- Artifacts - you can store some data between jobs, like build results; "actions/upload-artifact" and "actions/download-artifact"; define under a steps "with" field with a "name" and a "path" fields;
 
-    Job - workflow steps executed on the same runner;
+- Job - workflow steps executed on the same runner;
 
-    Actions - GitHub Actions app that does something;
-        types:
-            - JavaScript - runs in Node.js environment;
-            - Docker - runs in a container;
-            - Composite - runs multiple actions in a single action;
-        can be found at https://github.com/marketplace?type=actions
+- Actions - GitHub Actions app that does something; 
+types:
+    - JavaScript - runs in Node.js environment;
+    - Docker - runs in a container;
+    - Composite - runs multiple actions in a single action;
+can be found at https://github.com/marketplace?type=actions
 
-    Runner - a server that runs a single workflow when triggered;
-        Runner creates a VM connection that can run different OSs - Linux, Windows macOS with M1 support;
-        Runner software can be found at actions/runner-images; written in C#;
-        Runner servers are limited for free version, and have payed versions.
+- Runner - a server that runs a single workflow when triggered;
+    - Runner creates a VM connection that can run different OSs - Linux, Windows macOS with M1 support;
+    - Runner software can be found at actions/runner-images; written in C#;
+    - Runner servers are limited for free version, and have payed versions.
 
 
 
 
-    Congruency Groups - 
-        Terms: 
-            Concurrency - involves managing multiple tasks at once, with tasks overlapping in time but not necessarily running simultaneously.
-            Parallelism - refers to the simultaneous execution of multiple tasks, making it a special case of concurrency.
-        Keep in mind:
-            To prevent chaotic deployments, concurrency controls ensure only one deployment process occurs at a time to a specific target.
-            For cost-effective resource use in continuous integration (CI) workflows, concurrency helps avoid unnecessary parallel runs when the underlying code or conditions haven't changed, saving time and resources without compromising on testing outcomes.
+- Congruency Groups - 
+    - Terms: 
+        Concurrency - involves managing multiple tasks at once, with tasks overlapping in time but not necessarily running simultaneously.
+        Parallelism - refers to the simultaneous execution of multiple tasks, making it a special case of concurrency.
+    - Keep in mind:
+        To prevent chaotic deployments, concurrency controls ensure only one deployment process occurs at a time to a specific target.
+        For cost-effective resource use in continuous integration (CI) workflows, concurrency helps avoid unnecessary parallel runs when the underlying code or conditions haven't changed, saving time and resources without compromising on testing outcomes.
 
 
 

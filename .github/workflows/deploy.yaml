@@ -1,7 +1,7 @@
 
 name: Deploy
+description: Test, build and deploy the static webpage.
 
-description: 
 
 on:
     push:
@@ -16,27 +16,24 @@ on:
         branches: [ "main" ]
     workflow_dispatch:
 
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 
 jobs:
-    setup-repository:
-        permissions:
-            contents: read
-        uses: Ivars-Knets/gha-reusable-workflows/.github/workflows/repo-prep.yaml@main
-        with:
-            passed-node-version: 18
-        secrets:
-            token: ${{ secrets.GITHUB_TOKEN }}
-
     test:
-        needs: setup-repository
         runs-on: ubuntu-latest
         permissions:
             contents: read
         steps:
+            -   name: Prepare
+                uses: Ivars-Knets/my-gha-reusables/composite-actions/prepareRepo@main
+                id: setup-repo
+                with:
+                    passed_node_version: 20.20
+
             -   name: Run linters
                 run: npm run lint:all
 
@@ -48,18 +45,49 @@ jobs:
     build:
         needs: test
         runs-on: ubuntu-latest
+        permissions:
+            contents: write
         steps:
+            -   name: Prepare
+                uses: Ivars-Knets/my-gha-reusables/composite-actions/prepareRepo@main
+                id: setup-repo
+                with:
+                    passed_node_version: 20
+
             -   name: Setup pages
                 uses: actions/configure-pages@v4
 
             -   name: Build static pages
-                run: npm run eleventy:prod
-                env:
+                run: |
                     PATH_PREFIX: /Github-Actions-Project/
+                    npm run prod
+
+            -   name: Download Build
+                run: echo 'We downloading now.'
 
     deploy:
         needs: build
         runs-on: ubuntu-latest
+        permissions:
+            contents: read
+            pages: write
+            id-token: write
+        # environment:
+        #     name: github-pages
+        #     url: ${{ steps.deploy-pages.outputs.page_url }}
         steps:
-            -   name: Deploying
+
+            -   name: Deploy to GitHub Pages
                 run: echo 'We deploying now.'
+                
+            # -   name: Upload
+            #     id: deploy
+            #     uses: actions/upload-pages-artifact@v5
+            #     with:
+            #         path: build/
+
+            # -   name: Deploy build to GitHub Pages
+            #     id: deploy-pages
+            #     uses: actions/deploy-pages@v4
+
+            # -   name: Create Issue Artifact
