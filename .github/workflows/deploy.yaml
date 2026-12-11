@@ -5,7 +5,8 @@ description: Test, build and deploy the static webpage.
 
 on:
     push:
-        branches: ["main"]
+        branches:
+            - main
         paths-ignore:
             - .gitignore
             - README.md
@@ -13,7 +14,10 @@ on:
             - LICENSE
             - .github/**
     pull_request:
-        branches: [ "main" ]
+        types:
+            - opened
+        branches:
+            - main
     workflow_dispatch:
 
 
