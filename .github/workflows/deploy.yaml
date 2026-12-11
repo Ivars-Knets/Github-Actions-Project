@@ -65,10 +65,12 @@ jobs:
                     npm run prod
                 shell: bash
 
-            -   name: Dump GitHub Actions context
+            -   name: build output
                 run: |
-                    echo "Dumping context for debugging"
-                    env
+                    echo ${{ steps.build-step }}
+                    echo ${{ steps.build-step.outputs }}
+                shell: bash
+
 
             # -   name: Upload Build
             #     id: download-step
