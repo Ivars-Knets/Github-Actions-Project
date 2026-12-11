@@ -95,13 +95,13 @@ jobs:
                 id: download-step
                 uses: actions/download-artifact@v8
                 with:
-                    name: failBuild-${{ github.run_id }}-${{ github.run_attempt }}
+                    name: Build-${{ github.run_id }}-${{ github.run_attempt }}
 
             -   name: Deploy build to GitHub Pages
                 id: deploy-pages
                 uses: actions/deploy-pages@v4
                 with:
-                    artifact_name: bailBuild-${{ github.run_id }}-${{ github.run_attempt }}
+                    artifact_name: Build-${{ github.run_id }}-${{ github.run_attempt }}
                     timeout: 10000 #10s
 
             -   name: Status Report
