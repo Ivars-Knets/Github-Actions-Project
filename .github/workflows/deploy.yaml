@@ -23,27 +23,27 @@ concurrency:
 
 
 jobs:
-    # test:
-    #     runs-on: ubuntu-latest
-    #     permissions:
-    #         contents: read
-    #     steps:
-    #         -   name: Prepare
-    #             uses: Ivars-Knets/my-gha-reusables/composite-actions/setup-node@main
-    #             id: setup-repo
-    #             with:
-    #                 passed_node_version: 20.20
+    test:
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+        steps:
+            -   name: Prepare
+                uses: Ivars-Knets/my-gha-reusables/composite-actions/setup-node@main
+                id: setup-repo
+                with:
+                    passed_node_version: 20.20
 
-    #         -   name: Run linters
-    #             run: npm run lint:all
+            -   name: Run linters
+                run: npm run lint:all
 
-    #         -   name: Run script - url-checker
-    #             run: node ./script/url-checker.js -t URL_CHECKER_TIMEOUT
-    #             env:
-    #                 URL_CHECKER_TIMEOUT: ${{ vars.URL_CHECKER_TIMEOUT }}
+            -   name: Run script - url-checker
+                run: node ./script/url-checker.js -t URL_CHECKER_TIMEOUT
+                env:
+                    URL_CHECKER_TIMEOUT: ${{ vars.URL_CHECKER_TIMEOUT }}
 
     build:
-        # needs: test
+        needs: test
         runs-on: ubuntu-latest
         permissions:
             contents: write
@@ -55,52 +55,54 @@ jobs:
                     passed_node_version: 20
 
             -   name: Configure GitHub Pages
-                id: page-config-step
                 uses: actions/configure-pages@v4
 
             -   name: Build the project
-                id: build-step
                 run: |
                     set PATH_PREFIX='/Github-Actions-Project/'
                     npm run prod
                 shell: bash
 
-            -   name: build output
-                run: |
-                    console.log('Step:', ${{ steps.build-step }} )
-                    console.log('with output:', ${{ steps.build-step.outputs }} )
-                shell: bash
-
-
-            # -   name: Upload Build
-            #     id: download-step
-            #     uses: actions/upload-pages-artifact@v4
-            #     with:
-            #         path: ${{ steps.build-step.outputs.page_url }}
+            -   name: Upload Build
+                id: upload-step
+                uses: actions/upload-pages-artifact@v4
+                with:
+                    name: Build-${{ github.run_id }}-${{ github.run_attempt }}
+                    # path: /Github-Actions-Project/_site/
 
     deploy:
-        needs: build
+        needs: ['test', 'build']
         runs-on: ubuntu-latest
         permissions:
             contents: read
             pages: write
             id-token: write
-        # environment:
-        #     name: github-pages
-        #     url: ${{ steps.deploy-pages.outputs.page_url }}
-        steps:
+        environment:
+            name: github-pages
+            url: ${{ steps.deploy-pages.outputs.page_url }}
+        steps:              
+            -   name: Checkout
+                uses: actions/checkout@v4
 
-            -   name: Deploy to GitHub Pages
-                run: echo 'We deploying now.'
-                
-            # -   name: Upload
-            #     id: deploy
-            #     uses: actions/upload-pages-artifact@v5
-            #     with:
-            #         path: build/
+            -   name: Configure GitHub Pages
+                uses: actions/configure-pages@v4
 
-            # -   name: Deploy build to GitHub Pages
-            #     id: deploy-pages
-            #     uses: actions/deploy-pages@v4
+            -   name: Download Build
+                id: download-step
+                uses: actions/download-artifact@v8
+                with:
+                    name: Build-${{ github.run_id }}-${{ github.run_attempt }}
+
+            -   name: Deploy build to GitHub Pages
+                id: deploy-pages
+                uses: actions/deploy-pages@v4
+                with:
+                    artifact_name: Build-${{ github.run_id }}-${{ github.run_attempt }}
+                    timeout: 30000 #30s
+
+            -   name: Status Report
+                run: |
+                    echo "# Deployment status: ${{ job.status }}" >> $GITHUB_STEP_SUMMARY
+                    echo "Deployed ${{ github.ref }} to ${{ steps.deploy-pages.outputs.page_url}}" >> $GITHUB_STEP_SUMMARY
 
             # -   name: Create Issue Artifact
