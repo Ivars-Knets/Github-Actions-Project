@@ -59,7 +59,7 @@ jobs:
 
             -   name: Build the project
                 run: |
-                    set PATH_PREFIX='/Github-Actions-Project/'
+                    set PATH_PREFIX=/Github-Actions-Project/
                     npm run prod
                 shell: bash
 
@@ -68,7 +68,6 @@ jobs:
                 uses: actions/upload-pages-artifact@v4
                 with:
                     name: Build-${{ github.run_id }}-${{ github.run_attempt }}
-                    # path: /Github-Actions-Project/_site/
 
     deploy:
         needs: ['test', 'build']
@@ -77,6 +76,7 @@ jobs:
             contents: read
             pages: write
             id-token: write
+            issues: write
         environment:
             name: github-pages
             url: ${{ steps.deploy-pages.outputs.page_url }}
@@ -105,4 +105,10 @@ jobs:
                     echo "# Deployment status: ${{ job.status }}" >> $GITHUB_STEP_SUMMARY
                     echo "Deployed ${{ github.ref }} to ${{ steps.deploy-pages.outputs.page_url}}" >> $GITHUB_STEP_SUMMARY
 
-            # -   name: Create Issue Artifact
+            -   name: Create Issue
+                run: |
+                    gh auth login --with-token <<<"${{ secrets.GITHUB_TOKEN }}"
+                    gh issue create
+                        --title $(date +'%Y-%m-%d %T') Deployment: ${{ steps.deploy-pages.outcome}}
+                        --body URL: ${{ steps.deploy-pages.outputs.page_url}}
+
