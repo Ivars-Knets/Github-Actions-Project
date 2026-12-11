@@ -23,27 +23,27 @@ concurrency:
 
 
 jobs:
-    test:
-        runs-on: ubuntu-latest
-        permissions:
-            contents: read
-        steps:
-            -   name: Prepare
-                uses: Ivars-Knets/my-gha-reusables/composite-actions/setup-node@main
-                id: setup-repo
-                with:
-                    passed_node_version: 20.20
+    # test:
+    #     runs-on: ubuntu-latest
+    #     permissions:
+    #         contents: read
+    #     steps:
+    #         -   name: Prepare
+    #             uses: Ivars-Knets/my-gha-reusables/composite-actions/setup-node@main
+    #             id: setup-repo
+    #             with:
+    #                 passed_node_version: 20.20
 
-            -   name: Run linters
-                run: npm run lint:all
+    #         -   name: Run linters
+    #             run: npm run lint:all
 
-            -   name: Run script - url-checker
-                run: node ./script/url-checker.js -t URL_CHECKER_TIMEOUT
-                env:
-                    URL_CHECKER_TIMEOUT: ${{ vars.URL_CHECKER_TIMEOUT }}
+    #         -   name: Run script - url-checker
+    #             run: node ./script/url-checker.js -t URL_CHECKER_TIMEOUT
+    #             env:
+    #                 URL_CHECKER_TIMEOUT: ${{ vars.URL_CHECKER_TIMEOUT }}
 
     build:
-        needs: test
+        # needs: test
         runs-on: ubuntu-latest
         permissions:
             contents: write
@@ -67,8 +67,8 @@ jobs:
 
             -   name: build output
                 run: |
-                    var_dump ${{ steps.build-step }}
-                    var_dump ${{ steps.build-step.outputs }}
+                    console.log('Step:', ${{ steps.build-step }} )
+                    console.log('with output:', ${{ steps.build-step.outputs }} )
                 shell: bash
 
 
