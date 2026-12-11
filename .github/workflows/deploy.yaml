@@ -15,7 +15,7 @@ on:
             - .github/**
     pull_request:
         types:
-            - closed
+            - opened
         branches:
             - main
     workflow_dispatch:
