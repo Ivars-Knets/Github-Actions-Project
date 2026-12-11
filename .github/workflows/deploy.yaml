@@ -6,13 +6,13 @@ description: Test, build and deploy the static webpage.
 on:
     push:
         branches: ["main"]
-        paths-ignore: 
+        paths-ignore:
             - .gitignore
             - README.md
             - CONTRIBUTING.md
             - LICENSE
+            - .github/**
     pull_request:
-        types: [ "opened" ]
         branches: [ "main" ]
     workflow_dispatch:
 
