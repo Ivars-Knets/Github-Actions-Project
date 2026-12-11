@@ -112,10 +112,13 @@ jobs:
             -   name: Create Issue
                 if: always()
                 run: |
-                    if [ ${{ steps.deploy-pages.outputs.outcome}} = "success" ];
+                    if [ ${{ steps.deploy-pages.outputs.outcome}} = success ];
                     then DEPLOYMENT_STATUS="succeeded";
                     else DEPLOYMENT_STATUS="failed";
                     fi
                     gh auth login --with-token <<<"${{ secrets.GITHUB_TOKEN }}"
-                    gh issue create --title "$(date +'%Y-%m-%d %T') - Deployment: $DEPLOYMENT_STATUS" --body "Literal Result Status: ${{ steps.deploy-pages.outcome }}\nURL: ${{ steps.deploy-pages.outputs.page_url}}"
+                    gh issue create 
+                        --title "$(date +'%Y-%m-%d %T') - Deployment: $DEPLOYMENT_STATUS" 
+                        --body "Literal Result Status: ${{ steps.deploy-pages.outcome }}
+                            URL: ${{ steps.deploy-pages.outputs.page_url}}"
 
