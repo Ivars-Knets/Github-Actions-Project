@@ -67,8 +67,8 @@ jobs:
 
             -   name: build output
                 run: |
-                    echo ${{ steps.build-step }}
-                    echo ${{ steps.build-step.outputs }}
+                    var_dump ${{ steps.build-step }}
+                    var_dump ${{ steps.build-step.outputs }}
                 shell: bash
 
 
