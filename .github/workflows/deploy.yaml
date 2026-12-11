@@ -63,7 +63,7 @@ jobs:
 
             -   name: Build the project
                 run: |
-                    PATH_PREFIX=/${GITHUB_REPOSITORY#*/}/ >> $GITHUB_ENV
+                    PATH_PREFIX=/${$GITHUB_REPOSITORY#*/}/ >> $GITHUB_ENV
                     npm run prod
                 shell: bash
 
