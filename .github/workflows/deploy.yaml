@@ -23,91 +23,90 @@ concurrency:
 
 
 jobs:
-    # test:
-    #     runs-on: ubuntu-latest
-    #     permissions:
-    #         contents: read
-    #     steps:
-    #         -   name: Prepare
-    #             uses: Ivars-Knets/my-gha-reusables/composite-actions/setup-node@main
-    #             id: setup-repo
-    #             with:
-    #                 passed_node_version: 20.20
-
-    #         -   name: Run linters
-    #             run: npm run lint:all
-
-    #         -   name: Run script - url-checker
-    #             run: node ./script/url-checker.js -t URL_CHECKER_TIMEOUT
-    #             env:
-    #                 URL_CHECKER_TIMEOUT: ${{ vars.URL_CHECKER_TIMEOUT }}
-
-    # build:
-    #     needs: test
-    #     runs-on: ubuntu-latest
-    #     permissions:
-    #         contents: write
-    #     steps:
-    #         -   name: Prepare
-    #             uses: Ivars-Knets/my-gha-reusables/composite-actions/setup-node@main
-    #             id: setup-repo
-    #             with:
-    #                 passed_node_version: 20
-
-    #         -   name: Configure GitHub Pages
-    #             uses: actions/configure-pages@v4
-
-    #         -   name: Build the project
-    #             run: npm run prod
-    #             shell: bash
-    #             env:
-    #                 PATH_PREFIX: /Github-Actions-Project/
-
-    #         -   name: Upload Build
-    #             id: upload-step
-    #             uses: actions/upload-pages-artifact@v4
-    #             with:
-    #                 name: Build-${{ github.run_id }}-${{ github.run_attempt }}
-
-    deploy:
-        # needs: ['test', 'build']
+    test:
         runs-on: ubuntu-latest
         permissions:
-            # contents: read
-            # pages: write
-            # id-token: write
+            contents: read
+        steps:
+            -   name: Prepare
+                uses: Ivars-Knets/my-gha-reusables/composite-actions/setup-node@main
+                id: setup-repo
+                with:
+                    passed_node_version: 20.20
+
+            -   name: Run linters
+                run: npm run lint:all
+
+            -   name: Run script - url-checker
+                run: node ./script/url-checker.js -t URL_CHECKER_TIMEOUT
+                env:
+                    URL_CHECKER_TIMEOUT: ${{ vars.URL_CHECKER_TIMEOUT }}
+
+    build:
+        needs: test
+        runs-on: ubuntu-latest
+        permissions:
+            contents: write
+        steps:
+            -   name: Prepare
+                uses: Ivars-Knets/my-gha-reusables/composite-actions/setup-node@main
+                id: setup-repo
+                with:
+                    passed_node_version: 20
+
+            -   name: Configure GitHub Pages
+                uses: actions/configure-pages@v4
+
+            -   name: Build the project
+                run: npm run prod
+                shell: bash
+                env:
+                    PATH_PREFIX: /Github-Actions-Project/
+
+            -   name: Upload Build
+                id: upload-step
+                uses: actions/upload-pages-artifact@v4
+                with:
+                    name: Build-${{ github.run_id }}-${{ github.run_attempt }}
+
+    deploy:
+        needs: ['test', 'build']
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+            pages: write
+            id-token: write
             issues: write
-        # environment:
-        #     name: github-pages
-        #     url: ${{ steps.deploy-pages.outputs.page_url }}
+        environment:
+            name: github-pages
+            url: ${{ steps.deploy-pages.outputs.page_url }}
         steps:              
             -   name: Checkout
                 uses: actions/checkout@v4
 
-            # -   name: Configure GitHub Pages
-            #     uses: actions/configure-pages@v4
+            -   name: Configure GitHub Pages
+                uses: actions/configure-pages@v4
 
-            # -   name: Download Build
-            #     id: download-step
-            #     uses: actions/download-artifact@v8
-            #     with:
-            #         name: Build-${{ github.run_id }}-${{ github.run_attempt }}
+            -   name: Download Build
+                id: download-step
+                uses: actions/download-artifact@v8
+                with:
+                    name: Build-${{ github.run_id }}-${{ github.run_attempt }}
 
-            # -   name: Deploy build to GitHub Pages
-            #     id: deploy-pages
-            #     uses: actions/deploy-pages@v4
-            #     with:
-            #         artifact_name: Build-${{ github.run_id }}-${{ github.run_attempt }}
-            #         timeout: 30000 #30s
+            -   name: Deploy build to GitHub Pages
+                id: deploy-pages
+                uses: actions/deploy-pages@v4
+                with:
+                    artifact_name: Build-${{ github.run_id }}-${{ github.run_attempt }}
+                    timeout: 30000 #30s
 
-            # -   name: Status Report
-            #     run: |
-            #         echo "# Deployment status: ${{ job.status }}" >> $GITHUB_STEP_SUMMARY
-            #         echo "Deployed ${{ github.ref }} to ${{ steps.deploy-pages.outputs.page_url}}" >> $GITHUB_STEP_SUMMARY
+            -   name: Status Report
+                run: |
+                    echo "# Deployment status: ${{ job.status }}" >> $GITHUB_STEP_SUMMARY
+                    echo "Deployed ${{ github.ref }} to ${{ steps.deploy-pages.outputs.page_url}}" >> $GITHUB_STEP_SUMMARY
 
             -   name: Create Issue
                 run: |
                     gh auth login --with-token <<<"${{ secrets.GITHUB_TOKEN }}"
-                    gh issue create --title "$(date +'%Y-%m-%d %T') Deployment" --body "URL: <url>"
-                # gh issue create --title "$(date +'%Y-%m-%d %T') Deployment: ${{ steps.deploy-pages.outcome}}" --body "URL: ${{ steps.deploy-pages.outputs.page_url}}"
+                    gh issue create --title "$(date +'%Y-%m-%d %T') Deployment: ${{ steps.deploy-pages.outcome}}" --body "URL: ${{ steps.deploy-pages.outputs.page_url}}"
 
