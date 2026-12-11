@@ -1,5 +1,5 @@
 ---
-title: "Central knowledge base for CorpX!"
+title: "CorpX Knowledge base, that is central :)"
 headline: "The magnificent docs"
 btns:
 -
