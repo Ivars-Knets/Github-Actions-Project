@@ -117,8 +117,6 @@ jobs:
                     else DEPLOYMENT_STATUS="failed";
                     fi
                     gh auth login --with-token <<<"${{ secrets.GITHUB_TOKEN }}"
-                    gh issue create 
-                        --title "$(date +'%Y-%m-%d %T') - Deployment: $DEPLOYMENT_STATUS" 
-                        --body "Literal Result Status: ${{ steps.deploy-pages.outcome }}
-                            URL: ${{ steps.deploy-pages.outputs.page_url}}"
+                    gh issue create --title "$(date +'%Y-%m-%d %T') - Deployment: $DEPLOYMENT_STATUS" --body "Literal Result Status: ${{ steps.deploy-pages.outcome }} 
+                    URL: ${{ steps.deploy-pages.outputs.page_url}}"
 
