@@ -1,7 +1,7 @@
 
 name: Deploy
 description: Test, build and deploy the static webpage.
-run-name: Deployment, started through ${{ github.action }}
+run-name: Deployment, started through ${{ github.event_name }}
 
 on:
     push:
@@ -63,7 +63,7 @@ jobs:
 
             -   name: Build the project
                 run: |
-                    PATH_PREFIX=/${${{ github.repository }}#*/}/ >> $GITHUB_ENV
+                    PATH_PREFIX=/${GITHUB_REPOSITORY#*/}/ >> $GITHUB_ENV
                     npm run prod
                 shell: bash
 
